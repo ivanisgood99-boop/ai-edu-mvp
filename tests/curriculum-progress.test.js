@@ -128,6 +128,20 @@ function loadLearningStats(rpcRow) {
   return { module: window.LearningStatsAndResourcesModule, getStatisticsReads: () => statisticsReads };
 }
 
+test("CH2-L6 checks whether a point is inside, on, or outside a circle", () => {
+  const app = loadApplication();
+  const level = app.TeachingEngineModule.levels.find((item) => item.levelId === "CH2-L6");
+  assert.ok(level, "CH2-L6 must exist");
+  const question = level.checkQuestions.find((item) => item.questionId === "CH2-L6-C2");
+  assert.ok(question, "the second understanding-check question must exist");
+  assert.match(question.prompt, /d²\s*=\s*13/);
+  assert.match(question.prompt, /r²\s*=\s*25/);
+  assert.equal(question.validate("A").verdict, "pass");
+  assert.equal(question.validate("B").verdict, "incorrect");
+  assert.equal(question.validate("C").verdict, "incorrect");
+  assert.equal(question.validate("").verdict, "unclear");
+});
+
 test("summary RPC cannot report success until the server confirms level_completed", async () => {
   const app = loadLearningStats({ level_completed: false, stage_x1_completed: true, stage_x2_completed: false });
   const result = await app.module.commitLearningSummary({
