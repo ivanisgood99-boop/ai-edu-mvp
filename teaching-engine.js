@@ -681,7 +681,7 @@
       guide: { questionId: "CH2-L6-G", dimension: "推理能力", prompt: "請說明：要判斷一個點在圓內、圓上或圓外，應該比較哪兩個量？" },
       checkQuestions: [
         { questionId: "CH2-L6-C1", subConcept: "點與圓位置判讀", dimension: "概念理解", prompt: "【理解檢查 1/2】圓心 (0, 0)、半徑 5，點 (3, 4) 到圓心距離為多少？（填整數）", expected: "5", validate: makeIntValidator("5", ["7", "25"], "E01") },
-        { questionId: "CH2-L6-C2", subConcept: "坐標與圓綜合解題", dimension: "基礎運算", prompt: "【理解檢查 2/2】距離平方 13、半徑平方 25，25 - 13 為多少？（填整數）", expected: "12", validate: makeIntValidator("12", ["38", "-12"], "E04") }
+        { questionId: "CH2-L6-C2", subConcept: "點與圓位置判讀", dimension: "概念理解", prompt: "【理解檢查 2/2】圓心到點的距離平方 d² = 13，半徑平方 r² = 25，該點位於哪裡？（填 A、B 或 C）\nA. 圓內　B. 圓上　C. 圓外", expected: "A", validate: function (v) { var u = String(v || "").trim().toUpperCase(); if (!u) return resObj("unclear", false, "E06", { supplementPrompt: "請輸入 A、B 或 C。" }); if (u === "A") return resObj("pass", true, null); if (u === "B") return resObj("incorrect", false, "E03"); if (u === "C") return resObj("incorrect", false, "E03"); return resObj("unclear", false, "E05", { supplementPrompt: "請輸入 A、B 或 C。" }); } }
       ],
       hints: { H1: "先求點到圓心距離。", H2: "3^2 + 4^2 = 25，開根號得 5。", H3: "25 - 13 = 12。", H4: "差值為 12。" }
     },
