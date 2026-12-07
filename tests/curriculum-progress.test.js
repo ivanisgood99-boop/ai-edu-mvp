@@ -142,6 +142,26 @@ test("CH2-L6 checks whether a point is inside, on, or outside a circle", () => {
   assert.equal(question.validate("").verdict, "unclear");
 });
 
+test("CH2-L5 and CH2-L6 practice questions assess geometric position, not unrelated arithmetic", () => {
+  const app = loadApplication();
+  const bank = app.TeachingEngineModule.questionBank;
+  const find = (id) => bank.find((item) => item.id === id);
+  const lineOutside = find("QB-CH2-L5-1");
+  const lineIntersect = find("QB-CH2-L5-2");
+  const pointOutside = find("QB-CH2-L6-1");
+  const pointOn = find("QB-CH2-L6-2");
+  for (const item of [lineOutside, lineIntersect, pointOutside, pointOn]) {
+    assert.ok(item, "expected question must exist");
+    assert.match(item.prompt, /填 A、B 或 C/);
+    assert.equal(item.acceptableAnswers.length, 1);
+    assert.equal(item.standardAnswer, item.acceptableAnswers[0]);
+  }
+  assert.equal(lineOutside.standardAnswer, "C");
+  assert.equal(lineIntersect.standardAnswer, "A");
+  assert.equal(pointOutside.standardAnswer, "C");
+  assert.equal(pointOn.standardAnswer, "B");
+});
+
 test("summary RPC cannot report success until the server confirms level_completed", async () => {
   const app = loadLearningStats({ level_completed: false, stage_x1_completed: true, stage_x2_completed: false });
   const result = await app.module.commitLearningSummary({
